@@ -1,0 +1,27 @@
+{
+ "digest": "b92c77547dc3af42cf59f6bb905ed4497d960022e88fcdaa69d62a9bab572add",
+ "cases": {
+  "Cable pulled from outside": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "box upright": 125.1
+    },
+    "PETG Matte": {
+     "box upright": 109.7
+    },
+    "PLA Basic": {
+     "box upright": 102.8
+    },
+    "PLA Translucent": {
+     "box upright": 111.2
+    }
+   },
+   "mesh_difference": 0.012,
+   "weakest_at": [
+    4.7,
+    19.6,
+    21.4
+   ]
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "digest": "a9a470aeaae9af16cf9a653562e02ff56e4d5ea1b78696aa8c9d7ff06e5f2bb7",
+ "cases": {
+  "Pulled off the tripod": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "tripod face on the bed": 1586.8,
+     "on its side": 1517.7
+    },
+    "PETG Matte": {
+     "tripod face on the bed": 1528.3,
+     "on its side": 1058.1
+    },
+    "PLA Basic": {
+     "tripod face on the bed": 1329.1,
+     "on its side": 1277.9
+    },
+    "PLA Translucent": {
+     "tripod face on the bed": 1571.0,
+     "on its side": 1062.2
+    }
+   },
+   "mesh_difference": 0.003,
+   "weakest_at": [
+    -2.7,
+    -2.2,
+    5.0
+   ]
+  }
+ }
+}

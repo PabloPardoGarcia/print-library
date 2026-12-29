@@ -1,0 +1,57 @@
+{
+ "digest": "50bcae81925641c66380fb291b661d8d8fa135f97a213359043321dc8d7eba6d",
+ "cases": {
+  "Pulled apart, the rail": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "faces flat": 2306.5,
+     "slide standing up": 2267.1
+    },
+    "PETG Matte": {
+     "faces flat": 1650.9,
+     "slide standing up": 2033.9
+    },
+    "PLA Basic": {
+     "faces flat": 1866.4,
+     "slide standing up": 1832.2
+    },
+    "PLA Translucent": {
+     "faces flat": 1653.4,
+     "slide standing up": 2606.3
+    }
+   },
+   "mesh_difference": 0.078,
+   "weakest_at": [
+    -2.9,
+    24.5,
+    -0.1
+   ]
+  },
+  "Pulled apart, the groove": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "faces flat": 890.6,
+     "slide standing up": 1461.0
+    },
+    "PETG Matte": {
+     "faces flat": 673.9,
+     "slide standing up": 1348.4
+    },
+    "PLA Basic": {
+     "faces flat": 801.5,
+     "slide standing up": 1169.9
+    },
+    "PLA Translucent": {
+     "faces flat": 656.7,
+     "slide standing up": 1566.4
+    }
+   },
+   "mesh_difference": 0.039,
+   "weakest_at": [
+    -5.1,
+    6.2,
+    3.1
+   ]
+  }
+ }
+}

@@ -1,0 +1,38 @@
+name: Raspberry Pi Camera Module 3
+summary: Camera board with autofocus, standard lens (66 degrees wide). The NoIR version has the same shape
+frame: >-
+  Origin at the corner of the board on the ribbon's side, on the back of the board. X runs along the ribbon's edge, Y away from the ribbon, Z towards
+  what the camera sees. The lens is at x 12.5, y 9.46.
+tips:
+  - "Seen from the front with the ribbon down, the picture is upright or not depending on the software: check before fixing the camera."
+  - "The lens moves when it focuses. Never rest anything on it."
+  - "It sees 66 degrees wide and 41 high. An opening in a wall must grow with its distance from the lens: per side, distance x 0.65 wide and x 0.37 high, plus the lens's own radius of 2.9."
+  - "On a flat plate, the connector and chips on the back need a pocket 2.75 deep."
+unsure:
+  - "The maker's sources disagree: the lens ends 7.4 above the board according to the drawing (11.3 in all), 6.9 in the 3D model. The board is 1.12 thick in the drawing, 0.76 in the model. The larger ones are used here."
+  - "Holes are 2.2: an M2 screw passes. The free ring around them is only 4.75 wide."
+sources:
+  drawing: "[Camera Module 3 standard, mechanical drawing](https://datasheets.raspberrypi.com/camera/camera-module-3-standard-mechanical-drawing.pdf), opened 2026-12-29. Holes, lens and connector were checked against a real one"
+  maker's model: "[STEP file](https://datasheets.raspberrypi.com/camera/camera-module-3-step.zip)"
+  estimate: calculated here
+maker_model:
+  url: https://datasheets.raspberrypi.com/camera/camera-module-3-step.zip
+  member: std_model_simple.stp
+  axes: [-y, -x, -z]
+  offset: [25, 23.862, 0]
+board: {shape: {x: [0, 25], y: [0, 23.862], z: [0, 1.12], r: 2}, source: drawing, larger: 0.4}
+holes:
+  - {d: 2.2, screw: M2, at: [[2, 9.362], [23, 9.362], [2, 21.862], [23, 21.862]], source: drawing}
+bodies:
+  - {name: Lens housing, shape: {x: [7.1, 17.9], y: [4.06, 14.86], z: [1.12, 6]}, source: "drawing, height from maker's model", larger: 1}
+  - {name: Lens, color: glass, shape: {d: 5.75, at: [12.5, 9.462], z: [6, 8.55]}, source: drawing, larger: 1}
+  - {name: Lens ribbon, shape: {x: [6.5, 15.6], y: [14.86, 22.3], z: [1.12, 3.2]}, source: "drawing, height from maker's model", larger: 1}
+  - {name: Connector, color: white, shape: {x: [1.04, 23.96], y: [0.37, 6.91], z: [-2.75, 0]}, source: maker's model}
+  - {name: Chip on the back, shape: {x: [8.65, 13.55], y: [12.86, 18.86], z: [-1.75, 0]}, source: maker's model}
+keep_out:
+  - {name: View, shape: {x: [3, 22], y: [2.7, 16.2], z: [8.55, 18.55]}, why: "What the lens sees in its first 10 mm. Further away it is wider: see above"}
+  - {name: Ribbon, shape: {x: [3.5, 21.5], y: [-20, 0.37], z: [-2.75, 0]}, why: "The ribbon leaves along the back, then bends (estimate)"}
+  - name: Small parts on the back
+    shape: {x: [0, 25], y: [0, 23.862], z: [-1.5, 0]}
+    cut: [{x: [-1, 4.4], y: [6.9, 11.8], z: [-2, 1]}, {x: [20.6, 26], y: [6.9, 11.8], z: [-2, 1]}, {x: [-1, 4.4], y: [19.4, 25], z: [-2, 1]}, {x: [20.6, 26], y: [19.4, 25], z: [-2, 1]}]
+    why: Everything on the back not drawn on its own is lower than this

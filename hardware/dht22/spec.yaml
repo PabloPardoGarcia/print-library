@@ -1,0 +1,20 @@
+name: DHT22 on a 3-pin board
+summary: Temperature and humidity sensor (AM2302) on a small board with a header
+frame: Origin at a corner of the narrow strip, at the pin end, on the back of the board; x is counted from the edge of the wider part. Y runs from the pins to the sensor, Z out of the grille.
+tips:
+  - "Let room air reach the grille, and keep it away from anything warm, best outside the body of the case."
+  - "With jumper plugs on its pins it is 48.4 long."
+unsure:
+  - "Measured on one real sensor. The sensor's flat tab, the pins and the plugs are estimates."
+  - "The strip has a mounting hole that nobody measured, so it isn't drawn."
+sources:
+  measured: "on one real sensor"
+  estimate: calculated here
+bodies:
+  - {name: Board, color: blue, shape: [{x: [0, 15.3], y: [11.6, 36.7], z: [0, 2.6]}, {x: [1.05, 14.25], y: [0, 12], z: [0, 2.6]}], source: measured}
+  - {name: Sensor, color: white, shape: [{x: [0, 15.3], y: [16.7, 36.7], z: [2.6, 8.8]}, {x: [0, 15.3], y: [11.6, 17], z: [2.6, 4.1]}], source: "measured, tab an estimate"}
+keep_out:
+  - {name: Plugs, shape: {x: [3.6, 11.7], y: [-11.7, 2.3], z: [2.6, 5.2]}, why: Three jumper wire plugs on the pins}
+  - {name: Wires, shape: {x: [3.6, 11.7], y: [-20, -11.7], z: [2.6, 5.2]}, why: Room for the wires to bend (estimate)}
+  - {name: Solder on the back, shape: {x: [0, 15.3], y: [0, 36.7], z: [-1.2, 0]}, why: "Solder bumps, 1.2 high (measured)"}
+  - {name: Air to the grille, shape: {x: [0, 15.3], y: [16.7, 36.7], z: [8.8, 13.8]}, why: The grille needs open air (estimate)}

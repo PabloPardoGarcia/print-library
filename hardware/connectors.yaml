@@ -1,0 +1,16 @@
+# Plugs and sockets, by type. plug_w x plug_h = the plug's body outside the socket, plug_l = how far it sticks out of the socket's mouth,
+# bend = room behind it for the cable to turn. tools/hardware.py makes the keep-out spaces from these. Only USB-C's width and height come from
+# a standard; every other plug size, and all lengths and bends, are generous estimates: measure the real cable when space is tight.
+#
+# opening = the socket's own sizes, for parts/port-cutouts, which has a preset for every connector that has them. The largest the source allows:
+# socket_w, socket_h, socket_r: the shell outside, and its corners (more than half the height = round ends). plug_up: how far the middle of the
+# plug's body lies above the socket's axis. standoff: least distance between a seated plug's body and the socket's mouth.
+USB-C:
+  # USB Type-C Specification R2.0, Figure 3-3: body 12.35 x 6.5 max, 6.51 min of the plug bare; page 40: shell 6.20 + 0.20 long. Shell outside: GCT USB4085
+  {plug_w: 12.35, plug_h: 6.5, plug_l: 22, bend: 15, opening: {socket_w: 8.94, socket_h: 3.16, socket_r: 2.0, plug_up: 0.0, standoff: 0.11}}
+USB-A: {plug_w: 16, plug_h: 8, plug_l: 30, bend: 15}
+Ethernet: {plug_w: 14, plug_h: 14, plug_l: 25, bend: 20}
+micro HDMI: {plug_w: 12, plug_h: 8, plug_l: 25, bend: 15}
+STEMMA QT: {plug_w: 6, plug_h: 3, plug_l: 2, bend: 6}
+JST GH 6: {plug_w: 10.5, plug_h: 5, plug_l: 5, bend: 5}
+JST PH 2: {plug_w: 6, plug_h: 5, plug_l: 3, bend: 8}

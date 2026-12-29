@@ -1,0 +1,24 @@
+name: Raspberry Pi Active Cooler
+summary: Heatsink with fan that clips onto the Raspberry Pi 5
+frame: >-
+  The same origin as `pi-5`: insert both at the same place and the cooler sits on its two pins.
+tips:
+  - "The fan draws air from above: leave the space over it open to vents, and give the warm air a way out at the sides. Raspberry Pi says not to cover the case."
+  - "It isn't made to be taken off again: the pins and pads wear."
+  - "Its cable goes to the fan connector next to the USB sockets."
+unsure:
+  - "The drawing gives only the outside: 63.5 x 42.5 x 13.7 with the pins, fan 30 x 30. The rest is scaled from it."
+  - "How high it sits on the board, 13 above the board's top, is calculated with a 0.1 thermal pad on the processor. Pressing the pins in may lower their heads."
+sources:
+  drawing: "[Active Cooler product brief](https://datasheets.raspberrypi.com/cooling/raspberry-pi-active-cooler-product-brief.pdf), January 2026, page 5"
+  estimate: scaled from that drawing, or calculated
+bodies:
+  - {name: Heatsink base, color: metal, shape: [{x: [6.8, 57.5], y: [17.9, 48.9], z: [3.8, 5.4]}, {x: [6.8, 36], y: [8.9, 20], z: [3.8, 5.4]}, {x: [50, 63.9], y: [17.9, 48.9], z: [3.8, 5.4]}, {x: [0.4, 6.6], y: [6.4, 13], z: [3.8, 5.4]}, {x: [3, 8], y: [9, 16], z: [3.8, 5.4]}], source: estimate}
+  - {name: Fins, color: metal, shape: {x: [6.8, 26.9], y: [8.9, 48.9], z: [5.4, 13.2]}, source: estimate}
+  - {name: Fan, shape: {x: [27.4, 57.4], y: [17.9, 47.9], z: [5.4, 14.4]}, source: "drawing (30 x 30), height estimate"}
+  - {name: Pin 1, color: white, shape: [{d: 6.2, at: [3.5, 9.5], z: [5.4, 14.4]}], source: estimate}
+  - {name: Pin 2, color: white, shape: [{d: 6.2, at: [61.5, 46.5], z: [5.4, 14.4]}], source: estimate}
+keep_out:
+  - {name: Air above the fan, shape: {x: [27.4, 57.4], y: [17.9, 47.9], z: [14.4, 24.4]}, why: Room for the fan to draw air (estimate). Vents belong above it}
+  - {name: Pin ends 1, shape: {d: 4, at: [3.5, 9.5], z: [-2.5, 0]}, why: The pins clip under the board (estimate)}
+  - {name: Pin ends 2, shape: {d: 4, at: [61.5, 46.5], z: [-2.5, 0]}, why: The pins clip under the board (estimate)}

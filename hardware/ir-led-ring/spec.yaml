@@ -1,0 +1,32 @@
+name: IR LED ring
+summary: Home-made ring of eight 5 mm infrared LEDs for night vision, around the camera's lens
+frame: Origin in the middle of the ring, on the back of the board. +Z the way the LEDs shine. Turned as in the KiCad file.
+tips:
+  - "The LEDs aren't on a perfect circle: use the positions below for their holes. A hole of 6.4 was worked out for a LED of 5 with a rim of 5.8."
+  - "Put a wall between the LEDs and the lens, up to the window, or the camera sees their glare."
+unsure:
+  - "LED height above the board, 8.6, was never measured: it depends on how deep they were soldered."
+  - "In the KiCad file the resistors stand 9.5 tall on the LEDs' side. They can also lie flat or sit on the back: look at the real board."
+  - "The back carries solder and wires: 2.5 kept free, an estimate."
+sources:
+  KiCad board: "the ring's own board file: ring, holes, positions"
+  estimate: "not measured"
+board: {shape: {d: 44, at: [0, 0], z: [0, 1.6]}, cut: {d: 20, at: [0, 0], z: [-1, 3]}, color: purple, source: KiCad board}
+holes: [{d: 2.5, screw: M2, at: [[17.09, 7.08], [-17.09, -7.08]], source: KiCad board}]
+bodies:
+  - {name: LED 1, color: clear, shape: [{d: 5.8, at: [15.24, 1.27], z: [1.6, 2.6]}, {d: 5, at: [15.24, 1.27], z: [1.6, 10.2]}], source: "KiCad board, height estimate"}
+  - {name: LED 2, color: clear, shape: [{d: 5.8, at: [10.16, 11.43], z: [1.6, 2.6]}, {d: 5, at: [10.16, 11.43], z: [1.6, 10.2]}], source: "KiCad board, height estimate"}
+  - {name: LED 3, color: clear, shape: [{d: 5.8, at: [-1.27, 15.24], z: [1.6, 2.6]}, {d: 5, at: [-1.27, 15.24], z: [1.6, 10.2]}], source: "KiCad board, height estimate"}
+  - {name: LED 4, color: clear, shape: [{d: 5.8, at: [-11.43, 10.16], z: [1.6, 2.6]}, {d: 5, at: [-11.43, 10.16], z: [1.6, 10.2]}], source: "KiCad board, height estimate"}
+  - {name: LED 5, color: clear, shape: [{d: 5.8, at: [-15.24, -1.27], z: [1.6, 2.6]}, {d: 5, at: [-15.24, -1.27], z: [1.6, 10.2]}], source: "KiCad board, height estimate"}
+  - {name: LED 6, color: clear, shape: [{d: 5.8, at: [-10.16, -11.43], z: [1.6, 2.6]}, {d: 5, at: [-10.16, -11.43], z: [1.6, 10.2]}], source: "KiCad board, height estimate"}
+  - {name: LED 7, color: clear, shape: [{d: 5.8, at: [1.27, -15.24], z: [1.6, 2.6]}, {d: 5, at: [1.27, -15.24], z: [1.6, 10.2]}], source: "KiCad board, height estimate"}
+  - {name: LED 8, color: clear, shape: [{d: 5.8, at: [11.43, -10.16], z: [1.6, 2.6]}, {d: 5, at: [11.43, -10.16], z: [1.6, 10.2]}], source: "KiCad board, height estimate"}
+keep_out:
+  - {name: Resistor 1, shape: {x: [3.83, 10.46], y: [16.53, 19.03], z: [1.6, 11.2]}, why: "If it stands up on this side, as in KiCad"}
+  - {name: Resistor 2, shape: {x: [-10.46, -3.83], y: [-19.03, -16.53], z: [1.6, 11.2]}, why: "If it stands up on this side, as in KiCad"}
+  - {name: Resistor 3, shape: {x: [-19.03, -16.53], y: [3.83, 10.46], z: [1.6, 11.2]}, why: "If it stands up on this side, as in KiCad"}
+  - {name: Resistor 4, shape: {x: [3.83, 10.46], y: [-19.03, -16.53], z: [1.6, 11.2]}, why: "If it stands up on this side, as in KiCad"}
+  - {name: Resistor 5, shape: {x: [8.91, 15.54], y: [-6.33, -3.83], z: [1.6, 11.2]}, why: "If it stands up on this side, as in KiCad"}
+  - {name: Transistor, shape: {x: [16.4, 20.2], y: [-10.41, -4.83], z: [1.6, 9]}, why: "If it stands on this side, as in KiCad"}
+  - {name: Solder and wires, shape: {d: 44, at: [0, 0], z: [-2.5, 0]}, cut: [{d: 20, at: [0, 0], z: [-3, 1]}, {d: 3.6, at: [17.09, 7.08], z: [-3, 1]}, {d: 3.6, at: [-17.09, -7.08], z: [-3, 1]}], why: The back carries the wiring (estimate). Free only around the two holes}

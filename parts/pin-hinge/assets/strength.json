@@ -1,0 +1,49 @@
+{
+ "digest": "07c5dbb60042eb43b84f7f173d26ccf2755069d7378d7524bc2c625dec6fe741",
+ "cases": {
+  "Lid pulled up, the box's half": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "box upright": 611.3
+    },
+    "PETG Matte": {
+     "box upright": 461.4
+    },
+    "PLA Basic": {
+     "box upright": 545.3
+    },
+    "PLA Translucent": {
+     "box upright": 445.6
+    }
+   },
+   "mesh_difference": 0.04,
+   "weakest_at": [
+    -3.1,
+    13.8,
+    -1.0
+   ]
+  },
+  "Lid pulled up, the lid's half": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "lid flat": 106.6
+    },
+    "PETG Matte": {
+     "lid flat": 91.8
+    },
+    "PLA Basic": {
+     "lid flat": 86.3
+    },
+    "PLA Translucent": {
+     "lid flat": 88.9
+    }
+   },
+   "mesh_difference": 0.004,
+   "weakest_at": [
+    -0.2,
+    -8.8,
+    2.4
+   ]
+  }
+ }
+}

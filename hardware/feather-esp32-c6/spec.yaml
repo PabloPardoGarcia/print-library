@@ -1,0 +1,36 @@
+name: Adafruit ESP32-C6 Feather (5933)
+summary: Small Wi-Fi board with USB-C, STEMMA QT and a battery socket
+frame: Origin at a corner of the board, on its underside. The USB-C socket is at X 0, the antenna at X 50.8. Y towards the battery socket's side, Z up on the side of the parts.
+tips:
+  - "The antenna is at the X 50.8 end: keep metal, screws and other boards away from it."
+  - "The STEMMA QT socket stands upright in the middle of the board: its plug goes in from above and needs room there."
+  - "The USB-C socket sticks out 1.14 past the board. The holes at that end are 2.5, the two at the antenna end only 2.2."
+  - "RESET and BOOT are the two small buttons between the USB-C and STEMMA QT sockets: leave a hole over them if the board must be reachable."
+unsure:
+  - "Drawn from the board file: there is no 3D model of the C6 version. Heights come from Adafruit's model of the ESP32-S3 Feather, which uses the same sockets. The USB-C socket is about 1.1 past the edge there too."
+  - "Without pin headers. With them, add room under the board."
+sources:
+  board file: "[Adafruit-ESP32-C6-Feather-PCB](https://github.com/adafruit/Adafruit-ESP32-C6-Feather-PCB), opened 2026-12-29"
+  S3 model: "[STEP file of the ESP32-S3 Feather, 5323](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/5323%20Feather%20ESP32-S3), MIT licence: heights only"
+  earlier case: "a case made for this board: how far the USB-C socket sticks out"
+board: {shape: {x: [0, 50.8], y: [0, 22.86], z: [0, 1.6], r: 2.54}, source: board file}
+holes:
+  - {d: 2.5, screw: M2 or M2.5, at: [[2.54, 2.54], [2.54, 20.32]], source: board file}
+  - {d: 2.2, screw: M2, at: [[48.26, 1.84], [48.26, 20.955]], source: board file}
+bodies:
+  - {name: USB-C, color: metal, shape: {x: [-1.14, 6.82], y: [6.96, 15.9], z: [1.6, 4.86]}, source: "earlier case, height from S3 model"}
+  - {name: Battery socket, color: white, shape: {x: [6.92, 14.92], y: [13.97, 22.57], z: [1.6, 6.4]}, source: "board file, height from S3 model"}
+  - {name: Button RESET or BOOT 1, color: metal, shape: {x: [8.5, 13.1], y: [3.5, 6.7], z: [1.6, 4.1]}, source: "board file, height from S3 model"}
+  - {name: Button RESET or BOOT 2, color: metal, shape: {x: [13.83, 18.43], y: [3.5, 6.7], z: [1.6, 4.1]}, source: "board file, height from S3 model"}
+  - {name: STEMMA QT, shape: {x: [20.8, 24.5], y: [8.3, 14.45], z: [1.6, 5.9]}, source: "board file, height from S3 model"}
+  - {name: Radio module, color: metal, shape: {x: [34.15, 50.75], y: [4.96, 18.16], z: [1.6, 4.2]}, source: "board file, height from S3 model"}
+ports:
+  - {name: USB-C, connector: USB-C, at: [-1.14, 11.43, 3.23], out: -x}
+  - {name: battery, connector: JST PH 2, at: [10.92, 22.57, 4], out: +y}
+  - {name: STEMMA QT, connector: STEMMA QT, at: [22.65, 11.43, 5.9], out: +z, along: y}
+keep_out:
+  - {name: Antenna, shape: {x: [45, 60.8], y: [0, 22.86], z: [4.2, 14.2]}, why: "No metal near the antenna (10 is an estimate; more is better)"}
+  - name: Small parts on top
+    shape: {x: [0, 50.8], y: [0, 22.86], z: [1.6, 3.1]}
+    cut: [{d: 5, at: [2.54, 2.54], z: [1, 4]}, {d: 5, at: [2.54, 20.32], z: [1, 4]}, {d: 4, at: [48.26, 1.84], z: [1, 4]}, {d: 4, at: [48.26, 20.955], z: [1, 4]}]
+    why: Everything not drawn on its own is lower than this

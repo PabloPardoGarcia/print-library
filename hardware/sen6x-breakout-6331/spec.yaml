@@ -1,0 +1,25 @@
+name: Adafruit SEN6x breakout (6331)
+summary: Adapter from the SEN66's 6-pin cable to STEMMA QT
+frame: Origin at a corner of the board on the pin holes' side, on its underside. X along the long side, Y towards the sensor's socket, Z up on the side of the parts.
+tips:
+  - "The STEMMA QT sockets face -X and +X, the sensor's socket +Y. Three sides need room for a plug."
+  - "A post or screw head on the holes must be narrow: the STEMMA QT sockets begin 2.1 from the holes' edges."
+unsure: ["Holes are 2.5: an M2.5 screw may need them reamed, M2 always passes."]
+sources:
+  maker's model: "[STEP file](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/6331%20SEN6X%20Breakout), MIT licence. Holes agree with the [board file](https://github.com/adafruit/Adafruit-SEN6x-Breakout-PCB)"
+maker_model: {url: "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/6331%20SEN6X%20Breakout/6331%20SEN6X%20Breakout.step"}
+board: {shape: {x: [0, 25.4], y: [0, 17.78], z: [0, 1.6], r: 2.54}, source: maker's model}
+holes: [{d: 2.5, screw: M2 or M2.5, at: [[2.54, 2.54], [22.86, 2.54], [2.54, 15.24], [22.86, 15.24]], source: maker's model}]
+bodies:
+  - {name: STEMMA QT 1, shape: {x: [0.7, 5.65], y: [5.89, 11.89], z: [1.6, 4.55]}, source: maker's model}
+  - {name: STEMMA QT 2, shape: {x: [19.75, 24.7], y: [5.89, 11.89], z: [1.6, 4.55]}, source: maker's model}
+  - {name: Sensor socket, color: white, shape: {x: [7.32, 18.08], y: [12.23, 17.08], z: [1.6, 5.85]}, source: maker's model}
+ports:
+  - {name: STEMMA QT 1, connector: STEMMA QT, at: [0.7, 8.89, 3.1], out: -x}
+  - {name: STEMMA QT 2, connector: STEMMA QT, at: [24.7, 8.89, 3.1], out: +x}
+  - {name: sensor, connector: JST GH 6, at: [12.7, 17.08, 3.7], out: +y}
+keep_out:
+  - name: Small parts on top
+    shape: {x: [0, 25.4], y: [0, 17.78], z: [1.6, 3.1]}
+    cut: [{d: 5, at: [2.54, 2.54], z: [1, 4]}, {d: 5, at: [22.86, 2.54], z: [1, 4]}, {d: 5, at: [2.54, 15.24], z: [1, 4]}, {d: 5, at: [22.86, 15.24], z: [1, 4]}]
+    why: Everything not drawn on its own is lower than this

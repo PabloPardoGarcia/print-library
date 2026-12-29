@@ -1,0 +1,49 @@
+{
+ "digest": "d371cf839c2679844a598a722acdb0d2ff9afed972145ca891d171a81a55c25c",
+ "cases": {
+  "Lid pressed in the middle": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "lid flat": 472.6
+    },
+    "PETG Matte": {
+     "lid flat": 423.5
+    },
+    "PLA Basic": {
+     "lid flat": 390.4
+    },
+    "PLA Translucent": {
+     "lid flat": 555.2
+    }
+   },
+   "mesh_difference": 0.008,
+   "weakest_at": [
+    -0.3,
+    43.3,
+    30.0
+   ]
+  },
+  "Box lifted by its lid": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "box upright": 272.3
+    },
+    "PETG Matte": {
+     "box upright": 200.0
+    },
+    "PLA Basic": {
+     "box upright": 245.0
+    },
+    "PLA Translucent": {
+     "box upright": 198.0
+    }
+   },
+   "mesh_difference": 0.01,
+   "weakest_at": [
+    -25.1,
+    46.9,
+    2.3
+   ]
+  }
+ }
+}

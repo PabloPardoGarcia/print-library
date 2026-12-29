@@ -1,0 +1,13 @@
+# Made again by the tools
+__pycache__/
+*.sc.bak
+tools/.lock
+.DS_Store
+
+# Editor settings
+.idea/
+
+# The owner's own: tasks, what they have, and the list made from it
+QUEUE.md
+owned.yaml
+INVENTORY.md

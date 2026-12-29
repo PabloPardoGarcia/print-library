@@ -1,0 +1,31 @@
+{
+ "digest": "0952d92a365e6aef1cda76fa1563ed0784be854522e19c00fc32fad60dacf57b",
+ "cases": {
+  "One tooth pushed at its tip": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "flat, as it prints": 211.8,
+     "standing on its rim": 132.5
+    },
+    "PETG Matte": {
+     "flat, as it prints": 192.0,
+     "standing on its rim": 100.6
+    },
+    "PLA Basic": {
+     "flat, as it prints": 172.2,
+     "standing on its rim": 119.5
+    },
+    "PLA Translucent": {
+     "flat, as it prints": 246.2,
+     "standing on its rim": 98.0
+    }
+   },
+   "mesh_difference": 0.007,
+   "weakest_at": [
+    17.9,
+    1.6,
+    3.0
+   ]
+  }
+ }
+}

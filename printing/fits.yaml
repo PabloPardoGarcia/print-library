@@ -1,0 +1,151 @@
+# Clearances by material for the Bambu Lab P3C. status: untested = a starting guess, published = from manufacturers' figures but not tried on this
+# printer, proven = chosen from a print. After changing a value run: python3 tools/build.py
+
+default_material: PETG
+
+materials:
+  PETG:
+    heatset_undersize:
+      # Hole diameter = insert outer diameter minus this. Based on CNC Kitchen and ruthex hole sizes as quoted by third-party guides
+      # (spoolab.com/heat-set-insert-hole-size-calculator, drmaker3d.com). M2.5 is an estimate: this insert is much slimmer than theirs. 1/4-20
+      # follows M6. Screw holes come out small on this printer (see screw_clearance_d), so expect inserts to go in tight. If inserts go in hard or push up plastic, lower it by 0.1; if they turn or pull out, raise it by 0.1
+      M2: {value: 0.4, status: published}
+      M2.5: {value: 0.4, status: untested}
+      M3: {value: 0.5, status: published}
+      M4: {value: 0.6, status: published}
+      M5: {value: 0.6, status: published}
+      M6: {value: 0.6, status: published}
+      1/4-20: {value: 0.6, status: untested}
+    screw_clearance_d:
+      # Through-hole diameter as drawn. From the user's print of parts/fit-gauge on 2026-12-29 (PETG Basic, 3 walls, 0.2 layers): M2 fell
+      # through at 2.6 and M3 at 3.6, the largest on the plate. M2.5 needed some help at 3.1, so 3.3 is an estimate. Holes come out smaller
+      # than drawn on this printer: M4 to M6 are 0.2 above the ISO 273 normal fit for that reason, not tried. M8 is that fit
+      M2: {value: 2.6, status: proven}
+      M2.5: {value: 3.3, status: untested}
+      M3: {value: 3.6, status: proven}
+      M4: {value: 4.7, status: untested}
+      M5: {value: 5.7, status: untested}
+      M6: {value: 6.8, status: untested}
+      M8: {value: 9.0, status: untested}
+    screw_head_extra_d:
+      # Head recess diameter = head diameter plus this. In column 3 of the same print the M2, M2.5 and M3 heads sat fully in the recess
+      M2: {value: 0.6, status: proven}
+      M2.5: {value: 0.6, status: proven}
+      M3: {value: 0.6, status: proven}
+      M4: {value: 0.6, status: untested}
+      M5: {value: 0.6, status: untested}
+      M6: {value: 0.6, status: untested}
+      M8: {value: 0.6, status: untested}
+    nut_flats_extra:
+      # Nut pocket width across flats = nut plus this. Snug enough to stop the nut turning
+      M2: {value: 0.2, status: untested}
+      M2.5: {value: 0.2, status: untested}
+      M3: {value: 0.2, status: untested}
+    print_in_place_hinge:
+      # Chosen from a test print: 5 mm printed pin across a 24 mm tube
+      pin_gap: {value: 0.3, status: proven}
+      side_gap: {value: 0.4, status: proven}
+      pocket_gap: {value: 0.5, status: proven}
+      face_gap: {value: 0.3, status: proven}
+    joint_gap:
+      # Total play between separately printed pieces: opening = piece + this, on the diameter, width or thickness. Half of it is on each side,
+      # square to the faces: a groove's slanted face moves out by value / 2. sliding = moves freely, snug = goes in by hand and stays.
+      # From the user's print of parts/joint-gauge on 2026-12-29: PETG Basic, 3 walls, 0.2 layers. It tried 0.1 to 0.5 in steps of 0.1, on
+      # joints 4.4 to 14 mm long: a much longer one may need more. The gaps in print_in_place_hinge are per side instead
+      peg_sliding: {value: 0.5, status: proven}
+      peg_snug: {value: 0.4, status: proven}
+      tab_sliding: {value: 0.5, status: proven}
+      tab_snug: {value: 0.2, status: proven}
+      dovetail_sliding: {value: 0.5, status: proven}
+      dovetail_snug: {value: 0.1, status: proven}
+      magnet_pocket: {value: 0.4, status: proven}
+    keyhole:
+      # For keyhole-mount. head_extra_d = entry hole and head channel wider than the head by this; slot_extra_d = slot wider than the shank;
+      # head_room = channel deeper than the head. Loose on purpose, for hanging a part without seeing the screw. Estimates
+      head_extra_d: {value: 1.0, status: untested}
+      slot_extra_d: {value: 0.6, status: untested}
+      head_room: {value: 1.0, status: untested}
+    port_opening:
+      # For port-cutouts. plug_extra = opening wider and higher than the largest plug body by this; socket_extra = hole wider and higher than
+      # the socket's shell by this, for the case where the socket reaches into the wall. Both also take up a board that sits a little off.
+      # Estimates
+      plug_extra: {value: 1.0, status: untested}
+      socket_extra: {value: 0.6, status: untested}
+    tripod_screw_clearance_d:
+      # Hole that a 1/4-20 tripod screw (6.35) passes through, below the insert in tripod-mount. Estimate, from the M6 clearance. Must stay
+      # under the insert's own hole (7.4), or no shoulder is left. If the screw rubs, raise it by 0.1
+      1/4-20: {value: 7.0, status: untested}
+    cable_entry:
+      # For cable-entry. notch_extra: notch width = cable diameter plus this, so the cable drops in without force. tie_slot_extra: slot for the
+      # cable tie = tie width and thickness plus this; its roof is a short bridge that sags a little. Both are estimates
+      notch_extra: {value: 0.4, status: untested}
+      tie_slot_extra: {value: 0.6, status: untested}
+    lid_lip_gap:
+      # Gap on each side between a lid's locating lip and the box wall. Must stay under the real play of the lid's screws on each side, or the
+      # screws position the lid and not the lip: 0.3 as drawn (M2.5: 0.4), but holes come out smaller, so less. An estimate:
+      # parts/screw-box/part-lip-test.step settles which lip goes in, and the first real screw-box whether it or the screws stop the lid
+      screw-box: {value: 0.15, status: untested}
+    snap_strain:
+      # Most strain, in %, for a snap arm that is opened and closed often. Worked out, not measured: strain at yield of printed PETG (Prusament
+      # PETG data sheet: 5.1 along the layers, 2.5 across them) x 0.7 for amorphous plastics x 0.6 for frequent use (both from Bayer's Snap-Fit
+      # Joints for Plastics, pages 11 and 12), rounded down. Another brand of PETG can differ
+      along_layers: {value: 2.1, status: untested}
+      across_layers: {value: 1.0, status: untested}
+    snap_fit:
+      # For snap-clip and snap-peg: slack = how far the joined pieces can still move apart before the hooks touch. For snap-rim: rim_gap = lip to
+      # wall on each side, rim_bead = how far the bead stands out of the lip. Estimates: the test prints of these three parts settle them
+      slack: {value: 0.2, status: untested}
+      rim_gap: {value: 0.15, status: untested}
+      rim_bead: {value: 0.6, status: untested}
+    gear_teeth:
+      # Play between the teeth of a pair, along the pitch circle, each gear giving half of it. Advice for printed gears ranges from 0.1 to 0.4: a
+      # guess for this printer, the test print of parts/gear settles it
+      backlash: {value: 0.3, status: untested}
+    pin_hinge:
+      # For parts/pin-hinge with a metal screw as the pin. screw_snug: hole in the wall's knuckles = nominal thread diameter + this, TOTAL as in
+      # joint_gap, meant to let the thread grip so the screw stays. An estimate. The printed pin uses joint_gap peg_snug and peg_sliding, the
+      # knuckle ends use print_in_place_hinge side_gap. Raised from 0 on 2026-12-29: holes come out small here, an M3 only fell through at 3.6
+      screw_snug: {value: 0.2, status: untested}
+    slide_lid_click:
+      # For slide-lid-box. overlap = how far the bump on each side of the lid sits behind the edge of its notch, square to the slanted face,
+      # with the lid lying in the middle of its play: more is a harder click. notch_extra = notch deeper than that, so the closed lid doesn't
+      # press on it. Estimates: parts/slide-lid-box/test.3mf has three overlaps
+      overlap: {value: 0.35, status: untested}
+      notch_extra: {value: 0.1, status: untested}
+    wood_insert_ribs:
+      # Ribbed hole for a screw-in wood insert, chosen from a test print 2026-12-12 with 4 walls. hole_d = between the
+      # ribs, rib_d = across the rib tips
+      M4: {hole_d: 8.4, rib_d: 6.4, status: proven}
+    button:
+      # For parts/button. slit: gap on EACH side of the tongue, so it moves free and the first layers don't fuse. rest: gap between the post and the
+      # switch's plunger when nobody presses; it takes up the switch's own +-0.2 in height. press: how far past the plunger's rest the stop lets
+      # the post go. Omron's B3F clicks after 0.25 (0.15 to 0.45). Estimates: parts/button/test.3mf has three values of press
+      slit: {value: 0.6, status: untested}
+      rest: {value: 0.3, status: untested}
+      press: {value: 0.5, status: untested}
+    light_pipe:
+      # For parts/light-pipe: a pipe in PLA Translucent in a hole in PETG. snug = hole wider than the pipe, TOTAL as in joint_gap. It starts at
+      # joint_gap peg_snug, which was measured with PETG in PETG only. led_gap: end of the pipe to the top of the LED, an estimate.
+      # parts/light-pipe/test.3mf has five values of snug
+      snug: {value: 0.4, status: untested}
+      led_gap: {value: 0.5, status: untested}
+    foot:
+      # For parts/foot. pad_extra: recess for a stick-on rubber pad wider than the pad by this, TOTAL. An estimate: the pad has to drop in
+      # without its glue touching the side first
+      pad_extra: {value: 0.6, status: untested}
+    cable_clip:
+      # For cable-clip. mouth_share: opening between the hooks = cable diameter x this. Less holds better but goes in harder. An estimate:
+      # parts/cable-clip/test.3mf has 0.6 to 0.9. The room round a clipped cable is cable_entry notch_extra
+      mouth_share: {value: 0.8, status: untested}
+    screw_thread:
+      # For screw-lid and printed-bolt: a coarse printed thread with 45 degree flanks. gap = TOTAL play on the diameter, as in joint_gap: every face of the lid's
+      # thread is moved out by value / 2, square to itself, and the jar's thread has its plain size. So radially there is value / 2 on each
+      # side, and along the axis the lid can move 1.41 x value between the flanks. A guess, from the 0.5 that slides in joint_gap:
+      # parts/screw-lid/test.3mf and parts/printed-bolt/test.3mf have three gaps each. The bolt of a vice the user
+      # printed has 0.2 square to each flank and 0.35 on the radius, measured in its file: 0.5 gives 0.25 for both
+      gap: {value: 0.5, status: untested}
+    pipe_clamp:
+      # For parts/pipe-clamp. squeeze: gap still open between the halves when they touch the thinnest pole allowed. It is what is left for
+      # tightening: the bending of the ears and any print error come out of it. If the halves meet before the clamp holds, raise it. An
+      # estimate, from a simulated bend (see the card). How much wider than the pole the bore is comes from joint_gap peg_sliding
+      squeeze: {value: 1.0, status: untested}

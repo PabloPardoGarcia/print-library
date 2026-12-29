@@ -1,0 +1,83 @@
+{
+ "digest": "ad74169308a8a62b96675cd34f57174e5a37a7d9dc8ba0d62198fdd296e2eb2a",
+ "cases": {
+  "M3 head pulling on 1.5 mm of plastic, with bridging steps": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "flat, recess up or down": 312.5,
+     "on its side": 290.4
+    },
+    "PETG Matte": {
+     "flat, recess up or down": 246.7,
+     "on its side": 203.9
+    },
+    "PLA Basic": {
+     "flat, recess up or down": 258.5,
+     "on its side": 257.6
+    },
+    "PLA Translucent": {
+     "flat, recess up or down": 238.3,
+     "on its side": 204.0
+    }
+   },
+   "mesh_difference": 0.024,
+   "weakest_at": [
+    -0.0,
+    -1.8,
+    -4.7
+   ]
+  },
+  "M3 head pulling on 1.5 mm of plastic, `bridge` 0": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "flat, recess up or down": 426.1,
+     "on its side": 383.8
+    },
+    "PETG Matte": {
+     "flat, recess up or down": 309.1,
+     "on its side": 278.5
+    },
+    "PLA Basic": {
+     "flat, recess up or down": 359.3,
+     "on its side": 324.4
+    },
+    "PLA Translucent": {
+     "flat, recess up or down": 306.2,
+     "on its side": 278.3
+    }
+   },
+   "mesh_difference": 0.015,
+   "weakest_at": [
+    -1.0,
+    -3.0,
+    -3.0
+   ]
+  },
+  "M2 head pulling on 1.5 mm of plastic, with bridging steps": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "flat, recess up or down": 144.4,
+     "on its side": 142.7
+    },
+    "PETG Matte": {
+     "flat, recess up or down": 128.8,
+     "on its side": 128.6
+    },
+    "PLA Basic": {
+     "flat, recess up or down": 117.1,
+     "on its side": 115.8
+    },
+    "PLA Translucent": {
+     "flat, recess up or down": 161.2,
+     "on its side": 134.2
+    }
+   },
+   "mesh_difference": 0.019,
+   "weakest_at": [
+    0.5,
+    1.3,
+    -2.2
+   ]
+  }
+ }
+}

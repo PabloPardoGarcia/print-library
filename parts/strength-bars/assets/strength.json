@@ -1,0 +1,31 @@
+{
+ "digest": "aac5376afcb087656309ec98e98b59cfba1133b28635149b78fcbdbcf2a9ba01",
+ "cases": {
+  "Weight on the end of a bar": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "flat": 18.8,
+     "upright": 14.3
+    },
+    "PETG Matte": {
+     "flat": 16.9,
+     "upright": 11.0
+    },
+    "PLA Basic": {
+     "flat": 15.3,
+     "upright": 12.8
+    },
+    "PLA Translucent": {
+     "flat": 21.8,
+     "upright": 10.6
+    }
+   },
+   "mesh_difference": 0.009,
+   "weakest_at": [
+    8.1,
+    -2.0,
+    3.1
+   ]
+  }
+ }
+}

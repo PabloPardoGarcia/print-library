@@ -1,0 +1,57 @@
+{
+ "digest": "2e12eb3716fca07424ba6d40f17ac73a572de96eb99035ab3792994263d8a65d",
+ "cases": {
+  "Screws tightened, cap": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "pole upright": 442.7,
+     "pole lying": 416.1
+    },
+    "PETG Matte": {
+     "pole upright": 406.8,
+     "pole lying": 401.6
+    },
+    "PLA Basic": {
+     "pole upright": 358.0,
+     "pole lying": 341.0
+    },
+    "PLA Translucent": {
+     "pole upright": 514.4,
+     "pole lying": 496.0
+    }
+   },
+   "mesh_difference": 0.164,
+   "weakest_at": [
+    -4.8,
+    3.9,
+    31.1
+   ]
+  },
+  "Screws tightened, base": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "pole upright": 537.9,
+     "pole lying": 520.4
+    },
+    "PETG Matte": {
+     "pole upright": 486.4,
+     "pole lying": 482.7
+    },
+    "PLA Basic": {
+     "pole upright": 436.8,
+     "pole lying": 425.8
+    },
+    "PLA Translucent": {
+     "pole upright": 624.2,
+     "pole lying": 614.9
+    }
+   },
+   "mesh_difference": 0.02,
+   "weakest_at": [
+    4.7,
+    -1.9,
+    6.6
+   ]
+  }
+ }
+}

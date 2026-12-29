@@ -1,0 +1,27 @@
+{
+ "digest": "34cf71e2c1832e534a79e9fee9aa12747c40ddc99460da5fec37d831d5ad26a7",
+ "cases": {
+  "Lid pulled straight off: the lid": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "top on the bed": 2822.8
+    },
+    "PETG Matte": {
+     "top on the bed": 2642.3
+    },
+    "PLA Basic": {
+     "top on the bed": 2312.6
+    },
+    "PLA Translucent": {
+     "top on the bed": 2688.2
+    }
+   },
+   "mesh_difference": 0.004,
+   "weakest_at": [
+    -28.3,
+    -11.2,
+    27.9
+   ]
+  }
+ }
+}

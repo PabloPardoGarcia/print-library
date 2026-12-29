@@ -1,0 +1,49 @@
+{
+ "digest": "5eab18a29bd21ab045df209d67b52072cb709af5736b48cb0270a710431de9d4",
+ "cases": {
+  "Lid pulled straight off, the plug": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "standing, as it prints": 500.9
+    },
+    "PETG Matte": {
+     "standing, as it prints": 372.7
+    },
+    "PLA Basic": {
+     "standing, as it prints": 448.1
+    },
+    "PLA Translucent": {
+     "standing, as it prints": 364.1
+    }
+   },
+   "mesh_difference": 0.011,
+   "weakest_at": [
+    -10.0,
+    17.3,
+    0.2
+   ]
+  },
+  "Lid pulled straight off, the socket": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "standing, as it prints": 654.6
+    },
+    "PETG Matte": {
+     "standing, as it prints": 547.9
+    },
+    "PLA Basic": {
+     "standing, as it prints": 543.3
+    },
+    "PLA Translucent": {
+     "standing, as it prints": 532.8
+    }
+   },
+   "mesh_difference": 0.004,
+   "weakest_at": [
+    -12.8,
+    20.1,
+    -0.0
+   ]
+  }
+ }
+}

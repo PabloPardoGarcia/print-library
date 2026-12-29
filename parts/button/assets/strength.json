@@ -1,0 +1,31 @@
+{
+ "digest": "0bc1d5bb87f36aa3c9be723e3f5bef59292d5f9c19692a1d2579fadc96d6d018",
+ "cases": {
+  "Hard press on the stop": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "wall upright": 198.8,
+     "outside on the bed": 202.1
+    },
+    "PETG Matte": {
+     "wall upright": 182.7,
+     "outside on the bed": 151.2
+    },
+    "PLA Basic": {
+     "wall upright": 160.4,
+     "outside on the bed": 162.6
+    },
+    "PLA Translucent": {
+     "wall upright": 230.4,
+     "outside on the bed": 148.9
+    }
+   },
+   "mesh_difference": 0.045,
+   "weakest_at": [
+    5.2,
+    -3.1,
+    -3.3
+   ]
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "digest": "1f3839504e1688eca15e6e7ecfd1cbecbdb9f32a9bc7f68713f4a6c5d0e3508a",
+ "cases": {
+  "Sideways on an M3x5 post 20 mm high": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "post upright": 144.4,
+     "post lying down": 212.9
+    },
+    "PETG Matte": {
+     "post upright": 110.8,
+     "post lying down": 194.1
+    },
+    "PLA Basic": {
+     "post upright": 129.2,
+     "post lying down": 172.6
+    },
+    "PLA Translucent": {
+     "post upright": 106.4,
+     "post lying down": 247.3
+    }
+   },
+   "mesh_difference": 0.012,
+   "weakest_at": [
+    -4.6,
+    0.0,
+    1.2
+   ]
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "digest": "315c1326481e46eadb58c20bf0c0fe2813637f63cddb4c174d5dfe330c5d617a",
+ "cases": {
+  "Bolt pulled by its nut": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "standing on its head": 1866.8,
+     "lying": 2616.6
+    },
+    "PETG Matte": {
+     "standing on its head": 1404.7,
+     "lying": 2061.3
+    },
+    "PLA Basic": {
+     "standing on its head": 1663.0,
+     "lying": 2139.1
+    },
+    "PLA Translucent": {
+     "standing on its head": 1358.2,
+     "lying": 2040.8
+    }
+   },
+   "mesh_difference": 0.03,
+   "weakest_at": [
+    6.5,
+    -1.5,
+    1.6
+   ]
+  }
+ }
+}

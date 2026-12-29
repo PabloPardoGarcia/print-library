@@ -1,0 +1,20 @@
+name: Adafruit USB-C breakout (4090)
+summary: Small board with a USB-C socket, to bring 5 V power into a case
+frame: Origin at a corner of the board on the solder holes' side, on its underside. X along the long side, Y towards the socket, Z up on the socket's side.
+tips:
+  - "Only the edge with the socket faces the wall. The plug pushes the board back: hold it with its two screws or a stop behind it, not with glue."
+  - "`port-cutouts` has the preset `USB-C`. The socket ends flush with the board's edge."
+  - "It has the 5.1 kOhm resistors that a USB-C charger needs to switch on."
+unsure:
+  - "Holes are 2.5: an M2.5 screw may need them reamed, M2 always passes."
+sources:
+  maker's model: "[STEP file](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/4090%20USB%20C%20Breakout), MIT licence"
+maker_model: {url: "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/4090%20USB%20C%20Breakout/4090%20USB%20C%20Breakout.step"}
+board: {shape: {x: [0, 20.32], y: [0, 13.97], z: [0, 1.6], r: 2.54}, source: maker's model}
+holes: [{d: 2.5, screw: M2 or M2.5, at: [[2.54, 11.43], [17.78, 11.43]], source: maker's model}]
+bodies:
+  - {name: USB-C, color: metal, shape: {x: [5.69, 14.63], y: [6.04, 13.97], z: [1.6, 4.8]}, source: maker's model}
+ports: [{name: USB-C, connector: USB-C, at: [10.16, 13.97, 3.2], out: +y}]
+keep_out:
+  - {name: Wires, shape: {x: [0, 20.32], y: [-8, 3], z: [-3, 1.6]}, why: "Wires soldered to the row of holes at y 1.3 or so (estimate)"}
+  - {name: Two resistors, shape: {x: [1.1, 3], y: [5.3, 8.2], z: [1.6, 2.1]}, why: The only other parts on top}

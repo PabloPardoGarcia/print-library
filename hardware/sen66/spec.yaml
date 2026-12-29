@@ -1,0 +1,43 @@
+name: Sensirion SEN66
+summary: Air quality sensor for particles, CO2, VOC, NOx, temperature and humidity. The other SEN6x have the same shape
+frame: >-
+  Origin at a corner of the back. X along the 55.2 mm side from the inlets to the fan, Y across, +Z out of the side with the openings, which is at z 21.3.
+  The cable socket is in a pocket in the back.
+tips:
+  - "The openings must reach the outside air: at least 56 mm2 for the two inlets together and 148 mm2 for the outlet."
+  - "Keep the inlets apart from the outlet with a rim or foam against the wall, or it breathes its own air."
+  - "Mount it with the openings facing sideways, not up or down: dust collects inside."
+  - "Keep it away from heat, and below anything warm. Not in direct sun. Don't pack it in: it warms itself and needs to lose that."
+  - "It has no screw holes. Hold it with hooks in the notches of its long and short sides: the step is 8.0 +- 0.2 behind the openings, z 13.3 here. The air sensor's case does this."
+  - "The fan hums: soft foam between sensor and case helps."
+  - "Its cable must be 50 cm at most, under 10 cm if it isn't shielded."
+unsure:
+  - "Tolerances: length +0.2 -0.4, width +0.1 -0.2, height +-0.5."
+sources:
+  drawing: "[SEN6x datasheet](https://sensirion.com/media/documents/FAFC548D/6AC50BC5/PS_DS_SEN6x.pdf) 1.0, October 2026, figure 8"
+  guidelines: "[Mechanical design and assembly guidelines](https://sensirion.com/media/documents/EA641247/6AFD5963/sensirion_mechanical_design_and_assembly_guidelines_SEN6x_EN.pdf) 1.1, November 2026"
+  maker's model: "[STEP file](https://sensirion.com/media/documents/0005B7E5/68C12844/PS_CD_SEN6x_D1.STEP)"
+maker_model:
+  url: https://sensirion.com/media/documents/0005B7E5/68C12844/PS_CD_SEN6x_D1.STEP
+  axes: [x, -z, y]
+  offset: [27.6, 12.8, 0]
+bodies:
+  - name: Sensor
+    color: grey
+    source: drawing
+    shape: [{x: [0, 55.2], y: [0, 25.6], z: [2, 21.3], r: 2.8}, {x: [1.1, 54.1], y: [0.95, 24.65], z: [0, 3]}]
+    cut:                                   # the notches for hooks, in steps, then the socket's pocket, then the openings as shallow marks
+      - {x: [19, 29.9], y: [-1, 0.95], z: [-1, 13.3]}
+      - {x: [15.4, 34.8], y: [-1, 0.95], z: [-1, 9]}
+      - {x: [19, 29.9], y: [24.65, 27], z: [-1, 13.3]}
+      - {x: [15.4, 34.8], y: [24.65, 27], z: [-1, 9]}
+      - {x: [-1, 1.1], y: [6.4, 10.9], z: [-1, 13.3]}
+      - {x: [54.1, 57], y: [6.4, 10.9], z: [-1, 13.3]}
+      - {x: [17.2, 29.1], y: [3.9, 9.2], z: [-1, 6.3]}
+      - {x: [3.2, 10.2], y: [15.8, 22.8], z: [21.2, 22]}
+      - {d: 6, at: [6.7, 7.4], z: [21.2, 22]}
+      - {d: 20.5, at: [42.4, 12.8], z: [21.2, 22]}
+ports: [{name: cable, connector: JST GH 6, at: [23.2, 6.6, 6.3], out: -z}]
+keep_out:
+  - {name: Air to the inlets, shape: {x: [3.2, 10.2], y: [4.4, 22.8], z: [21.3, 31.3]}, why: Nothing may block the two inlets}
+  - {name: Air from the fan, shape: {d: 20.5, at: [42.4, 12.8], z: [21.3, 31.3]}, why: Nothing may block the outlet}

@@ -1,0 +1,49 @@
+{
+ "digest": "be025eb76f05d5833cffb5c085d045fdd6d7fd2adec7d25767f769e0702632ba",
+ "cases": {
+  "Pulled apart, the half with the pin": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "flat, as it must print": 726.9
+    },
+    "PETG Matte": {
+     "flat, as it must print": 649.9
+    },
+    "PLA Basic": {
+     "flat, as it must print": 591.6
+    },
+    "PLA Translucent": {
+     "flat, as it must print": 840.4
+    }
+   },
+   "mesh_difference": 0.034,
+   "weakest_at": [
+    -0.1,
+    3.6,
+    -7.9
+   ]
+  },
+  "Pulled apart, the half with the hole": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "flat, as it must print": 381.3
+    },
+    "PETG Matte": {
+     "flat, as it must print": 289.2
+    },
+    "PLA Basic": {
+     "flat, as it must print": 313.2
+    },
+    "PLA Translucent": {
+     "flat, as it must print": 279.9
+    }
+   },
+   "mesh_difference": 0.031,
+   "weakest_at": [
+    -3.5,
+    -2.8,
+    -7.5
+   ]
+  }
+ }
+}

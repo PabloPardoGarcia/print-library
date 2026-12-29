@@ -1,0 +1,65 @@
+{
+ "digest": "0c82eefc9d14b8a42da32b1dacdd8864eae469e16a8ec24e2229273f1c96be30",
+ "cases": {
+  "Shelf on top, weight at its end": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "wall leg on the bed": 401.7,
+     "shelf leg on the bed": 411.9,
+     "on the ribs' slope": 445.4
+    },
+    "PETG Matte": {
+     "wall leg on the bed": 304.9,
+     "shelf leg on the bed": 305.0,
+     "on the ribs' slope": 316.6
+    },
+    "PLA Basic": {
+     "wall leg on the bed": 336.0,
+     "shelf leg on the bed": 367.8,
+     "on the ribs' slope": 370.1
+    },
+    "PLA Translucent": {
+     "wall leg on the bed": 299.1,
+     "shelf leg on the bed": 298.8,
+     "on the ribs' slope": 320.8
+    }
+   },
+   "mesh_difference": 0.037,
+   "weakest_at": [
+    4.9,
+    -3.1,
+    -14.5
+   ]
+  },
+  "Bracket above the shelf": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "wall leg on the bed": 378.0,
+     "shelf leg on the bed": 398.2,
+     "on the ribs' slope": 389.2
+    },
+    "PETG Matte": {
+     "wall leg on the bed": 273.9,
+     "shelf leg on the bed": 287.2,
+     "on the ribs' slope": 276.1
+    },
+    "PLA Basic": {
+     "wall leg on the bed": 337.8,
+     "shelf leg on the bed": 357.3,
+     "on the ribs' slope": 346.3
+    },
+    "PLA Translucent": {
+     "wall leg on the bed": 271.6,
+     "shelf leg on the bed": 286.0,
+     "on the ribs' slope": 275.8
+    }
+   },
+   "mesh_difference": 0.024,
+   "weakest_at": [
+    4.2,
+    0.5,
+    -13.9
+   ]
+  }
+ }
+}

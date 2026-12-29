@@ -1,0 +1,39 @@
+# Print recipes for tools/slice.py and guides/PRINTING.md. A recipe is one of Bambu Studio's own presets plus the few settings we change. Everything else,
+# temperatures and speeds included, stays in Bambu's presets: don't copy those here, they change with updates (python3 tools/slice.py --show).
+# status: proven = printed by the user with good results, untested = chosen from the sources in guides/PRINTING.md, not tried.
+
+printer:
+  machine: Bambu Lab P3C 0.4 nozzle
+  plate: Textured PEI Plate                 # the plate it ships with, and the one chosen in the user's Bambu Studio on 2026-12-29
+  filament_preset: Bambu NAME @BBL P3C      # NAME = a name in filaments.yaml
+
+recipes:
+  standard:
+    use: Everything without a reason for another recipe, and every part with a fit
+    process: 0.20mm Standard @BBL P3C
+    set: {wall_loops: 3}
+    status: proven
+    note: The fits in fits.yaml were measured with this layer height and wall count in PETG Basic (2026-12-29). Bambu's own preset has 2 walls
+  strong:
+    use: Heat-set inserts, screws that pull, handling
+    process: 0.20mm Standard @BBL P3C
+    set: {wall_loops: 4}
+    status: untested
+    note: More plastic round every hole. Thick places stay hollow inside
+  solid:
+    use: Parts with a Strength section that carry a real load, strength-bars, light pipes
+    process: 0.20mm Standard @BBL P3C
+    set: {wall_loops: 4, sparse_infill_density: 100%, sparse_infill_pattern: zig-zag}
+    status: untested
+    note: The simulations assume solid plastic. Bambu Studio refuses 100% with its default pattern (grid), so the pattern has to change too
+  looks:
+    use: Visible outsides
+    process: 0.20mm High Quality @BBL P3C
+    set: {wall_loops: 3}
+    status: untested
+    note: Outer walls at 60 instead of 200 mm/s. Same layers as standard, so sizes that count layers (magnet-pocket, label) still work
+  draft:
+    use: Checking a size or shape. Not for fits, nor for parts that count layers
+    process: 0.24mm Standard @BBL P3C
+    set: {wall_loops: 2}
+    status: untested

@@ -1,0 +1,27 @@
+{
+ "digest": "20aab7aefac1d0cf6d606e344c2f96e9bc56699907cf10a034c5306313ddf68a",
+ "cases": {
+  "Closed lid pulled up": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "lid upside down": 36.4
+    },
+    "PETG Matte": {
+     "lid upside down": 26.2
+    },
+    "PLA Basic": {
+     "lid upside down": 32.3
+    },
+    "PLA Translucent": {
+     "lid upside down": 25.9
+    }
+   },
+   "mesh_difference": 0.019,
+   "weakest_at": [
+    -22.5,
+    0.4,
+    0.3
+   ]
+  }
+ }
+}

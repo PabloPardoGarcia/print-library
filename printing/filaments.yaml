@@ -1,0 +1,52 @@
+# Filaments, with the strength tools/strength.py uses. Exy, Ez = stiffness along and across the layers, X, Z = tensile strength along and
+# across the layers, all in MPa. status: published = the maker's figures from solid, dried test bars, so prints are likely weaker; proven = measured
+# on printed bars. bend_X, bend_Z = bending strength from the same sheets, for strength-bars. Estimates: nu (Poisson's ratio), and the shear
+# strength between layers, taken as 0.58 x Z.
+
+default: PETG Basic
+
+filaments:
+  PETG Basic:
+    material: PETG
+    Exy: 1460
+    Ez: 1120
+    X: 48
+    Z: 39
+    nu: 0.38
+    bend_X: 81
+    bend_Z: 64
+    status: published
+    source: "Bambu data sheet V2.0, reseller's copy: https://www.additive-x.com/shop/mpattachments/file/viewonline/id/580/product_id/2330"
+  PETG Matte:
+    material: PETG
+    Exy: 3349
+    Ez: 3174
+    X: 42.9
+    Z: 30.1
+    nu: 0.38
+    bend_X: 65
+    bend_Z: 47
+    status: published
+    source: "Bambu data sheet V1.0: https://store.bblcdn.com/s5/default/f235921f9c0e4543a8f99704c577741b/PETG_Matte.pdf"
+  PLA Basic:
+    material: PLA
+    Exy: 2680
+    Ez: 2160
+    X: 39
+    Z: 35
+    nu: 0.35
+    bend_X: 76
+    bend_Z: 68
+    status: published
+    source: "Bambu data sheet: https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf"
+  PLA Translucent:
+    material: PLA
+    Exy: 2880
+    Ez: 2550
+    X: 55.4
+    Z: 28.9
+    nu: 0.35
+    bend_X: 85
+    bend_Z: 42
+    status: published
+    source: "Bambu data sheet V3.0: https://store.bblcdn.com/s7/default/729a8bf233e9474db25c8d5be1e64a00/Bambu_PLA_Translucent_Technical_Data_Sheet.pdf"

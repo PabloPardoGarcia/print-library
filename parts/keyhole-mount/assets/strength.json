@@ -1,0 +1,57 @@
+{
+ "digest": "8f168fbdf859f78a77f7af210484e6d5a673a5b991d7d5fd31f6efc7657972cb",
+ "cases": {
+  "Hanging on one screw": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "back on the bed": 309.4,
+     "upright": 268.7
+    },
+    "PETG Matte": {
+     "back on the bed": 276.3,
+     "upright": 206.3
+    },
+    "PLA Basic": {
+     "back on the bed": 250.9,
+     "upright": 239.4
+    },
+    "PLA Translucent": {
+     "back on the bed": 356.2,
+     "upright": 197.2
+    }
+   },
+   "mesh_difference": 0.016,
+   "weakest_at": [
+    1.6,
+    1.7,
+    -0.0
+   ]
+  },
+  "Pulled off the wall": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "back on the bed": 449.5,
+     "upright": 455.9
+    },
+    "PETG Matte": {
+     "back on the bed": 325.3,
+     "upright": 355.2
+    },
+    "PLA Basic": {
+     "back on the bed": 400.9,
+     "upright": 382.7
+    },
+    "PLA Translucent": {
+     "back on the bed": 322.1,
+     "upright": 349.8
+    }
+   },
+   "mesh_difference": 0.008,
+   "weakest_at": [
+    1.7,
+    4.2,
+    -2.0
+   ]
+  }
+ }
+}

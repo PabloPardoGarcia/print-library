@@ -1,0 +1,31 @@
+{
+ "digest": "c7f5e2adb6708c191aa28bf4a0071b717f5b802d266d3daa8797d4d579534924",
+ "cases": {
+  "Two parts pulled apart, fixed clip": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "lying flat": 128.5,
+     "standing, don't": 93.9
+    },
+    "PETG Matte": {
+     "lying flat": 115.6,
+     "standing, don't": 71.8
+    },
+    "PLA Basic": {
+     "lying flat": 104.3,
+     "standing, don't": 84.4
+    },
+    "PLA Translucent": {
+     "lying flat": 148.6,
+     "standing, don't": 69.4
+    }
+   },
+   "mesh_difference": 0.045,
+   "weakest_at": [
+    -2.6,
+    -1.1,
+    13.3
+   ]
+  }
+ }
+}

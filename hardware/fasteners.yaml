@@ -1,0 +1,46 @@
+# Fasteners the parts are made for: inserts, screws, nuts, washers and magnets. Sizes in mm. Pick from this list before designing around anything else.
+# Change it to match what you have.
+
+heatset_inserts:
+  source: >-
+    Bolatus 360-piece set (ASIN B0F2TGGBMC). Read off the box lid as thread x length x outer diameter. M3 is about 5 mm across on
+    real ones; the rest are not measured.
+  sizes:
+    - {thread: M2, od: 3.2, lengths: [2.5, 3, 4]}
+    - {thread: M2.5, od: 3.5, lengths: [4, 5]}
+    - {thread: M3, od: 5.0, lengths: [4, 5, 6]}
+    - {thread: M4, od: 6.0, lengths: [4, 6, 8]}
+    - {thread: M5, od: 7.0, lengths: [6, 10]}
+    - {thread: M6, od: 8.0, lengths: [8]}
+    - {thread: 1/4-20, od: 8.0, lengths: [12.7]}
+
+screws:
+  source: >-
+    FandWay 900-piece set, 304 stainless socket head cap screws. Lengths read off the box lid. Head sizes are the ISO 4762 nominal
+    ones, not measured.
+  sizes:
+    - {thread: M2, head_d: 3.8, head_h: 2.0, lengths: [6, 8, 10, 12]}
+    - {thread: M2.5, head_d: 4.5, head_h: 2.5, lengths: [6, 8, 12, 16]}
+    - {thread: M3, head_d: 5.5, head_h: 3.0, lengths: [8, 12, 16, 20]}
+  note: >-
+    Ask the user which other screws they have before designing around another size or head. How to add one: AGENTS.md, Adding a screw.
+
+nuts:
+  source: "Same set. Sizes are the ISO 4032 nominal ones (across flats, height), not measured."
+  sizes:
+    - {thread: M2, flats: 4.0, h: 1.6}
+    - {thread: M2.5, flats: 5.0, h: 2.0}
+    - {thread: M3, flats: 5.5, h: 2.4}
+
+washers:
+  source: "Same set. Sizes are the ISO 7089 nominal ones (outer diameter, thickness), not measured."
+  sizes:
+    - {thread: M2, od: 5.0, h: 0.3}
+    - {thread: M2.5, od: 6.0, h: 0.5}
+    - {thread: M3, od: 7.0, h: 0.5}
+
+magnets:
+  - {d: 6, h: 2}
+
+wood_inserts:
+  - {thread: M4, length: 10, flange_d: 9.0, flange_h: 1.0, note: "Screw-in, hex drive, flange."}

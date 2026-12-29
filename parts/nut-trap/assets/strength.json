@@ -1,0 +1,57 @@
+{
+ "digest": "3b95633bc4fb39f2734f6487ab6a2059e186d9163d214aa66b0b386e3abd8476",
+ "cases": {
+  "M3 nut in an open pocket": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "flat, pocket up or down": 525.5,
+     "on its side": 485.3
+    },
+    "PETG Matte": {
+     "flat, pocket up or down": 393.4,
+     "on its side": 341.3
+    },
+    "PLA Basic": {
+     "flat, pocket up or down": 444.5,
+     "on its side": 432.3
+    },
+    "PLA Translucent": {
+     "flat, pocket up or down": 383.2,
+     "on its side": 342.6
+    }
+   },
+   "mesh_difference": 0.03,
+   "weakest_at": [
+    0.1,
+    -2.9,
+    -2.5
+   ]
+  },
+  "M3 nut under the cover of a side slot": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "flat, slot sideways": 410.1,
+     "on its side": 355.0
+    },
+    "PETG Matte": {
+     "flat, slot sideways": 304.3,
+     "on its side": 261.8
+    },
+    "PLA Basic": {
+     "flat, slot sideways": 338.3,
+     "on its side": 317.3
+    },
+    "PLA Translucent": {
+     "flat, slot sideways": 300.2,
+     "on its side": 256.6
+    }
+   },
+   "mesh_difference": 0.007,
+   "weakest_at": [
+    1.8,
+    -0.1,
+    -0.0
+   ]
+  }
+ }
+}

@@ -1,0 +1,33 @@
+name: 'Adafruit 1.3" OLED (938)'
+summary: Monochrome display of 128 x 64 dots on a board with two STEMMA QT sockets
+frame: >-
+  Origin at a corner of the board on the ribbon's side, on the face that carries the glass. **The display looks towards -Z**; the sockets and parts are on
+  +Z. Y runs from the ribbon to the pin holes.
+tips:
+  - "The lit part is 29.4 x 14.7, from x 3.08 to 32.48 and y 11.27 to 25.97. A window 1 larger on every side shows all of it."
+  - "The glass is 2.0 proud of the board: posts between board and front wall must be higher than that, and stay clear of the glass, which begins 1.35 from the holes' edges."
+  - "The ribbon wraps round the lower edge between the two lower holes. Never press on it."
+unsure: ["Holes are 2.5: an M2.5 screw may need them reamed, M2 always passes."]
+sources:
+  maker's model: "[STEP file](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/938%20Mono%20128x64%20OLED%20Stemma), MIT licence. Holes agree with the [board file](https://github.com/adafruit/Adafruit-1.3inch-128x64-Mono-OLED-PCB)"
+  earlier case: the lit area, from a case made for this display, which took it from the board file
+maker_model: {url: "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/938%20Mono%20128x64%20OLED%20Stemma/938%20Mono%20128x64%20OLED%20Stemma.step"}
+board:
+  shape: {x: [0, 35.56], y: [0, 33.02], z: [0, 1.6], r: 2.54}
+  cut: {x: [5.08, 30.48], y: [-1, 5.08], z: [-1, 3]}
+  source: "maker's model, notch from the board file"
+holes: [{d: 2.5, screw: M2 or M2.5, at: [[2.54, 2.54], [33.02, 2.54], [2.54, 30.48], [33.02, 30.48]], source: maker's model}]
+bodies:
+  - {name: Glass, color: glass, shape: [{x: [0.58, 34.98], y: [5.13, 28.13], z: [-1.5, 0]}, {x: [3.07, 32.49], y: [11.33, 26.03], z: [-2, -1]}], source: maker's model}
+  - {name: Display ribbon, color: brass, shape: [{x: [11.8, 23.9], y: [2, 5], z: [-1.7, 1.9]}, {x: [6.7, 28.8], y: [3.4, 13.1], z: [1.6, 1.9]}, {x: [11.8, 23.9], y: [3.5, 7.6], z: [-1.75, -1.5]}], source: maker's model}
+  - {name: STEMMA QT 1, shape: {x: [0.44, 5.39], y: [13.51, 19.51], z: [1.6, 4.55]}, source: maker's model}
+  - {name: STEMMA QT 2, shape: {x: [30.17, 35.12], y: [13.51, 19.51], z: [1.6, 4.55]}, source: maker's model}
+ports:
+  - {name: STEMMA QT 1, connector: STEMMA QT, at: [0.44, 16.51, 3.1], out: -x}
+  - {name: STEMMA QT 2, connector: STEMMA QT, at: [35.12, 16.51, 3.1], out: +x}
+keep_out:
+  - {name: View, shape: {x: [2.08, 33.48], y: [10.27, 26.97], z: [-7, -2]}, why: "The lit area, 1 larger on every side"}
+  - name: Small parts on the back
+    shape: {x: [0, 35.56], y: [5, 33.02], z: [1.6, 3.1]}
+    cut: [{d: 5, at: [2.54, 30.48], z: [1, 4]}, {d: 5, at: [33.02, 30.48], z: [1, 4]}]
+    why: Everything not drawn on its own is lower than this

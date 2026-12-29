@@ -1,0 +1,19 @@
+name: 12 mm push button (Kiwi KW-2272)
+summary: Metal push button that springs back, with a 12 V light, for a round hole of 12.2
+frame: Origin on the outside of the wall, on the button's axis. +Z out of the wall. The nut is drawn for a wall of 2.2.
+tips:
+  - "Hole of 12.2 in a flat wall. Leave 18 free around it on the inside to turn the nut."
+  - "Bend the wires sideways off the tabs, or it needs even more depth."
+  - "For the Pi 5's power button (J2) it must be a type that springs back, as this one does. Leave the light's two tabs free: 12 V."
+unsure:
+  - "Not checked on a real one. Only the head's diameter (14), the length in all (21.3) and the hole (12.2) come from the shop's page; the head's height, thread, nut and tabs are assumed."
+sources:
+  shop: "Kiwi Electronics KW-2272"
+  estimate: assumed
+bodies:
+  - {name: Button, color: metal, shape: [{d: 14, at: [0, 0], z: [0, 2]}, {d: 11.8, at: [0, 0], z: [-14.3, 0]}], source: "shop, head height and thread estimates"}
+  - {name: Nut, color: metal, shape: {flats: 14, at: [0, 0], z: [-4.7, -2.2]}, cut: {d: 11.8, at: [0, 0], z: [-6, 0]}, source: estimate}
+  - {name: Tabs, color: brass, shape: {x: [-4, 4], y: [-4, 4], z: [-19.3, -14.3]}, source: "shop (length), the rest an estimate"}
+keep_out:
+  - {name: Wires, shape: {d: 12, at: [0, 0], z: [-25, -19.3]}, why: Wires on the tabs (estimate)}
+  - {name: Nut and fingers, shape: {d: 18, at: [0, 0], z: [-12, -2.2]}, why: To turn the nut (estimate)}

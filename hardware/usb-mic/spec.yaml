@@ -1,0 +1,17 @@
+name: Adafruit mini USB microphone (3367)
+summary: Small microphone that plugs straight into a USB-A socket and sticks out as a half disk.
+frame: >-
+  Origin in the middle of the USB socket's mouth. +Z out of the socket, X along the socket's width, Y through its thickness. The metal plug isn't drawn: it is inside the socket.
+tips:
+  - "To plug it into the `pi-5` model, insert it at the socket's middle from that card, turned with `axis: [1, 1, 1], angle: \"120 deg\"`."
+  - "Leave an opening near it, or it hears the inside of the case."
+unsure:
+  - "How far it sticks out, 10.5, is an estimate: Adafruit's whole length of 22.2 less a USB plug of about 12. Leave 2 extra there until it is measured."
+  - "It is drawn as a block. The real one is a half disk, so it needs a little less room at its far corners."
+sources:
+  maker: "[Adafruit 3367](https://www.adafruit.com/products/3367): 22.2 x 18.3 x 7.0 with the plug."
+  estimate: worked out from that
+bodies:
+  - {name: Microphone, shape: {x: [-9.15, 9.15], y: [-3.5, 3.5], z: [0, 10.5]}, source: "maker, how far it sticks out an estimate"}
+keep_out:
+  - {name: Sound, shape: {x: [-9.15, 9.15], y: [-3.5, 3.5], z: [10.5, 15.5]}, why: Open space for the sound to reach it (estimate)}

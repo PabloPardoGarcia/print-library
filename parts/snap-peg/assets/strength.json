@@ -1,0 +1,53 @@
+{
+ "digest": "f42ad845f7ac33630ccce50e55fb1f25840195a73f6bee07761e1ca29bb4f0af",
+ "cases": {
+  "Loose peg pulled by its head, `fixed`": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "lying on its flat": 124.8,
+     "standing, don't": 100.9
+    },
+    "PETG Matte": {
+     "lying on its flat": 111.5,
+     "standing, don't": 77.9
+    },
+    "PLA Basic": {
+     "lying on its flat": 101.3,
+     "standing, don't": 90.6
+    },
+    "PLA Translucent": {
+     "lying on its flat": 143.9,
+     "standing, don't": 74.8
+    }
+   },
+   "mesh_difference": 0.01,
+   "weakest_at": [
+    3.9,
+    -0.0,
+    -5.7
+   ]
+  },
+  "Panel pulled off its post, `fixed`": {
+   "first_failure_N": {
+    "PETG Basic": {
+     "upright": 135.3
+    },
+    "PETG Matte": {
+     "upright": 104.4
+    },
+    "PLA Basic": {
+     "upright": 121.4
+    },
+    "PLA Translucent": {
+     "upright": 100.3
+    }
+   },
+   "mesh_difference": 0.017,
+   "weakest_at": [
+    3.9,
+    0.4,
+    11.3
+   ]
+  }
+ }
+}
