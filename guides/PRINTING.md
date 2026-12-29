@@ -156,6 +156,7 @@ A clean slice doesn't show that a bridge won't sag or that a fit is right: `DESI
 > **Not printed before:** `curved_layers`, `seam_position`
 > **Afterwards, tell me:** are the steps on the curve gone?
 
+Opened in Bambu Studio, such a file keeps its walls and thinner layers: the user checked it with the example on 2026-12-29.
 The user starts every print: only they can see that the plate is clean and empty. The same file should also print from a USB drive. Users of similar printers say its name must end in `.gcode.3mf`; not tried here.
 
 **Without a plan**, name the settings as Bambu Studio does, and only those that differ from its preset:
@@ -189,7 +190,6 @@ The order is general practice, not measured here. When the user reports what hel
 - Whether to leave the door or lid open for PLA, and Bambu's settings for PLA and PETG as each other's support. Bambu's wiki refuses automated readers: ask the user to look there.
 - Fits in anything but PETG Basic.
 - Every recipe except `standard`, and every value not under `proven` in `settings.yaml`. They are checked in the sliced file only.
-- How a plan's file looks when opened in Bambu Studio's window. Opened without it, all settings and layer heights were kept.
 
 ## Sources
 **Values:** the presets in Bambu Studio 02.09.02.65, and our own slices of 2026-12-29.
