@@ -1,0 +1,5 @@
+# The test print. Slice it: python3 tools/slice.py parts/ball-bearing/test.plan.yaml
+model: test.3mf
+filament: PETG Basic
+recipe: standard
+why: Gaps are what it tests, and they are measured with this recipe

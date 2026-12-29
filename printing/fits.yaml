@@ -149,3 +149,9 @@ materials:
       # tightening: the bending of the ears and any print error come out of it. If the halves meet before the clamp holds, raise it. An
       # estimate, from a simulated bend (see the card). How much wider than the pole the bore is comes from joint_gap peg_sliding
       squeeze: {value: 1.0, status: untested}
+    bearing:
+      # For parts/ball-bearing and parts/print-in-place-bearing. ball_gap: from a ball to each of the four slopes it can touch, square to the slope, as
+      # drawn; the rings can then shift 2.8 x this either way. roller_gap: on EACH side of a roller, within a layer. Makers of similar printed
+      # bearings report 0.12 to 0.25 for it; 0.3 is what came free in print_in_place_hinge. Estimates: both parts' test.3mf have three values
+      ball_gap: {value: 0.1, status: untested}
+      roller_gap: {value: 0.3, status: untested}

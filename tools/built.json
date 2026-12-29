@@ -55,5 +55,7 @@
   "gear/part-rack.sc": "91a66fdfbeb10c7129c5aca4a53b9d461a780c93795cf44d7a63e1c258ec3f8f",
   "worm-gear/part.sc": "1e5ebeb24e59985dda5546a44b6e93be9b35d9a938a241cc5bdb7cd161b4b2cc",
   "worm-gear/part-half.sc": "d2d0f48ebb555df4d5f39b29244c82a46e2aad33baa6676ee550f048df311d38",
-  "bevel-gear/part.sc": "b332e280d59bcd7bc13214a2f7fcc5998365cd9fbbc818edd8f0f50be06fb24a"
+  "bevel-gear/part.sc": "b332e280d59bcd7bc13214a2f7fcc5998365cd9fbbc818edd8f0f50be06fb24a",
+  "ball-bearing/part.sc": "e9785dde9e0e7a8d02fd0fc8e3e7d8100a7462bacc4cd771f7b8e06f1492f414",
+  "print-in-place-bearing/part.sc": "e039ccc102b933787a9018c8e8f7d5c652df4c0db933300deb9f5384d08997c6"
 }

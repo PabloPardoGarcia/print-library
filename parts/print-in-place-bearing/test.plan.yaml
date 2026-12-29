@@ -1,0 +1,9 @@
+# The test print. Slice it: python3 tools/slice.py parts/print-in-place-bearing/test.plan.yaml
+model: test.3mf
+filament: PETG Basic
+recipe: standard
+why: Gaps are what it tests, and they are measured with this recipe
+settings:
+  brim_type:
+    value: no_brim
+    why: On Auto the slicer puts a brim between the rollers too, which can glue them to the rings
