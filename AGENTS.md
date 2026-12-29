@@ -22,7 +22,7 @@ File names in the guides, such as `printing/fits.yaml` or `parts/gear`, are seen
 2. `hardware/fasteners.yaml`: the inserts, screws, nuts, washers and magnets the parts are made for. Design around these. For a circuit board, camera,
    sensor or button, use its model in `hardware/` (listed in `hardware/README.md`), and check your design against the model and its keep-out space: see `guides/HARDWARE.md`.
 3. `printing/fits.yaml`: clearances by material. Don't use remembered values if there is one here.
-4. `printing/filaments.yaml`: filaments and their strengths. PETG Basic is the default. How to print with them is in `guides/PRINTING.md`, the recipes in `printing/print-settings.yaml`.
+4. `printing/filaments.yaml`: filaments and their strengths. PETG Basic is the default. How to print with them is in `guides/PRINTING.md`, the recipes in `printing/print-settings.yaml` and the settings worth changing, with when and why, in `printing/settings.yaml`. For every object the user will print, write a print plan as in section 5 of that guide. The recipes are also Bambu Studio profiles, in `printing/bambu-studio/` (generated: `python3 tools/slice.py --profiles`).
 5. For a part that carries a load, the Strength section of its card: where it fails first, and in which print direction. The numbers are **simulated**, not tested.
    Stay under the safe limit (none is given where something not simulated may fail first), tell the user it is a simulation, and never use one where a failure could hurt someone.
 

@@ -1,0 +1,8 @@
+{
+    "from": "User",
+    "inherits": "0.20mm Standard @BBL P3C",
+    "name": "Library standard 0.20mm @BBL P3C",
+    "print_settings_id": "Library standard 0.20mm @BBL P3C",
+    "wall_loops": "3",
+    "version": "02.09.00.93"
+}

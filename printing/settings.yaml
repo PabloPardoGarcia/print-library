@@ -1,0 +1,252 @@
+# The slicer settings worth thinking about, what each does and when to change it. The preset holds several hundred more: leave those alone.
+# Start from a recipe in print-settings.yaml. Then go down this list and change a setting only if one of its `use` lines is true for this print.
+# If none is true, keep the recipe's value. Write each change with its reason in the print plan: guides/PRINTING.md section 5.
+# What a setting is now, per recipe: python3 tools/slice.py --settings
+#
+#   menu     where to find it in Bambu Studio, under Process
+#   use      when it is true, set this value. avoid = when not to, even then
+#   allowed  slice.py refuses anything else: [lowest, highest] or a list of words
+#   cost     in time and plastic. "Sliced" = our own slices of corner-bracket and screw-box on 2026-12-29, PETG Basic, against the recipe standard
+#   basis    where the advice comes from: print = the user's own print, source = published, slicer = seen in our slices, judgement = general practice, not checked
+#   proven   values the user printed with good results. Every other value is untested: sliced here only
+#   also     settings changed along with it, or it wouldn't work. drops = settings of the recipe that it makes pointless
+#   line     kind of line that must be in the sliced print, except with the value in `without`, when it must not be.
+#            With the value in `either` both are fine. slice.py checks it
+#   orca     differences in OrcaSlicer 2.5.5. The names are the same unless it says so here
+
+settings:
+
+  # ---- Layers ----
+  layer_height:
+    menu: Quality > Layer height
+    does: Thickness of every layer. Thinner shows smaller steps on slopes and takes longer
+    use:
+      - {when: "Parts slide into or press onto each other, or layers are counted (magnet-pocket, label)", value: 0.2}
+      - {when: "Fine detail on the sides, such as small text", value: 0.12}
+      - {when: Only its shape or size is being checked, value: 0.24}
+    avoid: 0.12 for a curved top alone. curved_layers does that in less time. Over 0.2 where strength matters
+    allowed: [0.08, 0.28]
+    cost: "The setting that costs most. Sliced: 0.12 takes 43 to 56 % longer, 0.28 takes 10 to 24 % less"
+    basis: "print: fits measured at 0.2. source: CNC Kitchen found parts weaker at 0.3 mm. judgement: the rest"
+    proven: [0.2]
+
+  curved_layers:
+    menu: "Not a setting: the variable layer height tool above the plate. slice.py works it out from the shape and puts it in the file"
+    does: Thinner layers only at heights with a slope that faces up. The value is the thinnest layer, and the largest step it leaves
+    use:
+      - {when: "The top is visible and curved or gently sloped, such as a dome or a rounded edge", value: 0.08}
+    avoid: >-
+      Heights with a fit, and features that count layers. Name those in keep, as well as heights whose only slopes are ribs, chamfers or
+      holes nobody looks at. Every slope that faces up counts
+    allowed: [0.08, 0.16]
+    takes: {keep: "heights that stay at the recipe's layers, in mm from the bed, such as [[0, 6]]"}
+    cost: "Sliced: the example dome takes 25 minutes instead of 17. corner-bracket, where it is no use, 1 h 39 instead of 1 h 01"
+    basis: "slicer: layers follow the shape. source: Prusa advises it where parts of a model need different layers. judgement: 0.08"
+    orca: Also a tool there. Files from here not tried
+
+  # ---- Strength ----
+  wall_loops:
+    menu: Strength > Walls > Wall loops
+    does: Number of lines around every outline and hole. The first choice for more strength
+    use:
+      - {when: "Parts slide into or press onto each other. Holes for screws and inserts don't count as that", value: 3}
+      - {when: "Screws pull on it, or it holds heat-set inserts. On one plate with a part that slides, this wins", value: 4}
+      - {when: "Only its shape or size is being checked", value: 2}
+    avoid: Relying on 4 walls being solid. Thick places stay hollow inside
+    allowed: [1, 8]
+    cost: "Sliced: from 3 to 5 adds up to 7 % time and 7 to 15 % plastic"
+    basis: "print: fits measured with 3. source: Prusa and CNC Kitchen, walls add more strength than infill. judgement: 4 around inserts"
+    proven: [3]
+
+  sparse_infill_density:
+    menu: Strength > Sparse infill
+    does: How full the inside is. Mostly holds up the top and stops walls being pushed in
+    use:
+      - {when: "It holds weight or force for long, or a break would matter, as for the recipe solid. The simulations assume solid plastic", value: 100%}
+      - {when: "It is squeezed, or a large flat top sags between the infill", value: 30%}
+    avoid: More infill as the first answer to weakness. Turn the part or add walls first
+    allowed: [0%, 100%]
+    also_at: {100%: {sparse_infill_pattern: zig-zag}}
+    cost: "Sliced: 30 % adds up to 3 % time and 6 % plastic, 100 % adds 3 to 10 % time and 30 to 37 % plastic"
+    basis: "source: Hubs and CNC Kitchen, more infill helps less and less. slicer: Bambu Studio refuses 100 % with its default pattern"
+
+  sparse_infill_pattern:
+    menu: Strength > Sparse infill
+    does: The shape of the infill
+    use:
+      - {when: "Loads come from several or unknown directions, or it may be dropped", value: gyroid}
+      - {when: Infill is 100 %, value: zig-zag}
+    avoid: Changing it for looks. Nobody sees it, except through clear filament
+    allowed: [grid, gyroid, cubic, adaptivecubic, zig-zag]
+    cost: "Sliced: gyroid and cubic within 2 % of grid"
+    basis: "source: Prusa calls gyroid strong in every direction, advises rectilinear (zig-zag here) at 100 %, and warns that grid crosses its own lines"
+    orca: zig-zag is called rectilinear
+
+  top_shell_layers:
+    menu: Strength > Top/bottom shells
+    does: Solid layers under every top face. The preset also keeps the top at least 1 mm thick, so fewer layers rarely change anything
+    use:
+      - {when: "The infill showed through a visible flat top on an earlier print", value: 7}
+    avoid: More strength. Use walls
+    allowed: [3, 10]
+    cost: "Sliced: 7 adds up to 3 % time and 3 to 7 % plastic"
+    basis: judgement
+
+  infill_direction:
+    menu: Strength > Advanced
+    does: Which way the lines of solid layers and infill run, in degrees. At 45 they cross in both diagonals
+    use:
+      - {when: "A thin strip bends or is pulled along X or Y, and the part's card asks for lines in that direction", value: 0}
+    avoid: "living-hinge: at 0 every second layer runs along the fold. It needs 45. Check the preview whenever you change this"
+    allowed: [0, 90]
+    cost: None
+    basis: "slicer: seen in living-hinge. judgement: the rest"
+
+  # ---- Looks ----
+  seam_position:
+    menu: Quality > Seam
+    does: Where each layer of the outer wall starts and ends. That leaves a small mark, which can be placed but not removed
+    use:
+      - {when: "A round or smooth side is visible or slides. Its hidden side must be at the back, +Y, away from the door: turn it in the CAD program, as slicing never turns it", value: back}
+    avoid: Shapes with corners, where the preset already hides it in a corner. random on anything that slides or is looked at, as it scatters the marks
+    allowed: [aligned, back, nearest, random]
+    cost: None
+    basis: "source: Prusa. slicer: on the dome, every layer started within 7 degrees of the back"
+    orca: also has aligned_back
+
+  seam_slope_type:
+    menu: Quality > Seam > Scarf seam type
+    does: Lets each layer start and end in a long ramp, so the seam on a smooth side shows less
+    use:
+      - {when: "A round side is visible from everywhere, so the seam can't be hidden at the back", value: external}
+    avoid: Faces that fit or slide, sharp corners and overhangs
+    allowed: [none, external, all]
+    also: {override_filament_scarf_seam_setting: 1}
+    cost: None on the dome
+    basis: "source: Prusa, less use at corners and overhangs. slicer: does nothing without the setting under also, because the filament's own value wins"
+    orca: Whether the setting under also exists or is needed there was not checked
+
+  ironing_type:
+    menu: Quality > Ironing
+    does: The nozzle goes over flat tops once more, with very little plastic, to smooth the lines
+    use:
+      - {when: "The highest flat face of an object is visible, such as a lid. Each object on the plate has its own, so a lid beside a taller box is ironed too", value: topmost}
+      - {when: "Flat faces below the highest one of the same object are visible too", value: top}
+    avoid: Curved or sloped tops, and faces that slide. A box rim that a lid only rests on may be ironed. If box and lid are one object in the file, only the highest is ironed
+    allowed: [no ironing, topmost, top]
+    line: Ironing
+    without: no ironing
+    cost: "Sliced: top adds 2 to 21 % time, more with more flat area"
+    basis: "source: Prusa, flat faces parallel to the bed only, with slightly less sharp edges. Nothing found on ironing PETG"
+
+  wall_generator:
+    menu: Quality > Wall generator
+    does: classic draws walls of one width and fills what is left. arachne varies the width
+    use:
+      - {when: "Walls or letters thinner than 0.9 mm come out with gaps or are missing in the preview", value: arachne}
+    avoid: Parts with a fit. They were measured with classic, and Prusa says classic can be more exact in inner corners
+    allowed: [classic, arachne]
+    cost: "Sliced: within 2 % time, up to 4 % less plastic"
+    basis: "source: Prusa. print: fits measured with classic"
+
+  fuzzy_skin:
+    menu: Others > Special mode
+    does: Makes the outside rough by shaking the outer wall
+    use:
+      - {when: "A handle needs grip, or the user asks for a rough look", value: external}
+    avoid: Anything that fits. It moves the surface by up to 0.3 mm each way
+    allowed: [none, external]
+    cost: "Sliced: 3 to 10 % time"
+    basis: "source: Prusa names tool handles. slicer: 0.3 is Bambu's preset"
+    orca: its page is called Fuzzy skin
+
+  spiral_mode:
+    menu: Others > Special mode > Spiral vase
+    does: One continuous wall without any seam, on a solid bottom. No top and no infill
+    use:
+      - {when: "A vase or lampshade: open at the top, one wall thick, drawn solid, printed alone", value: 1}
+    avoid: Everything else. It is weak, and holes or separate islands don't work
+    allowed: [0, 1]
+    drops: [wall_loops, sparse_infill_density, sparse_infill_pattern, top_shell_layers]
+    cost: "Sliced: the dome takes 14 minutes and 0.8 g instead of 18 and 2.8"
+    basis: "source: Prusa. slicer: sets walls to 1, infill and top layers to 0 by itself"
+
+  # ---- Bed and supports ----
+  brim_type:
+    menu: Others > Bed adhesion
+    does: A flat rim around the first layer that holds the part down. auto_brim adds one where the slicer expects trouble
+    use:
+      - {when: "Over 5 times as tall as its foot is wide, long and thin, or corners lifted on an earlier print of it", value: outer_only}
+      - {when: "Parts printed in place move against each other, or a gap at the bed must stay open", value: no_brim}
+    avoid: outer_only on an edge at the bed that fits something. It has to be trimmed off
+    allowed: [auto_brim, outer_only, no_brim]
+    line: Brim
+    without: no_brim
+    either: auto_brim
+    cost: "Sliced: up to 9 % time and plastic, most for small parts"
+    basis: "source: Prusa names tall objects on a small base, and at least 3 mm. judgement: the rest, 5 times included"
+    orca: its group is called Brim
+
+  brim_width:
+    menu: Others > Bed adhesion
+    does: Width of the brim. The preset has 5 mm
+    use:
+      - {when: "brim_type is outer_only and a print with 5 mm came loose", value: 8}
+    avoid: Changing it with auto_brim, which works out its own width
+    allowed: [3, 10]
+    cost: Seconds
+    basis: "source: Prusa, at least 3 mm. judgement: 8"
+
+  enable_support:
+    menu: Support > Support
+    does: Prints something under overhangs that is broken off afterwards. It leaves marks
+    use:
+      - {when: "slice.py reports an OVERHANG, and the part can't be turned, split or sloped to avoid it", value: 1}
+    avoid: >-
+      Deciding it from a description. Leave it off, slice, and read the report. Parts of this library are drawn to print without, and supports would
+      fill the gaps of moving parts. The report leaves out overhangs under 10 mm wide, such as the roofs of screw holes, which print as bridges
+    allowed: [0, 1]
+    line: Support
+    without: 0
+    cost: "Sliced: print-in-place-hinge 1 minute more, and it would no longer move"
+    basis: "source: Prusa, turn or split the model first. slicer: Bambu Studio adds supports to test prints that don't need them"
+
+  support_on_build_plate_only:
+    menu: Support > Support
+    does: Supports stand on the bed only, never on the part itself
+    use:
+      - {when: "enable_support is 1 and every overhang can be reached from the bed", value: 1}
+    avoid: Overhangs above another part of the model. They would get no support
+    allowed: [0, 1]
+    cost: None
+    basis: judgement
+
+  # ---- During the print ----
+  pause_at:
+    menu: "Not a setting: Add Pause at the layer slider of the preview. slice.py puts it in the file"
+    does: "Stops so the user can put something in or change the filament. The value is a list of heights that are finished by then, in mm from the bed"
+    use:
+      - {when: "Something goes in during the print, such as a magnet or nut", value: "the top of the last layer before it, such as [2.8]"}
+      - {when: Another colour starts at a height and there is no AMS, value: the height where it starts}
+    avoid: Anything that sticks out above the last layer. The nozzle would hit it
+    cost: The time until the user is there
+    basis: "slicer: stops before layer 15 for magnet-pocket, as its card says"
+
+  reduce_crossing_wall:
+    menu: Quality > Advanced > Avoid crossing wall
+    does: The nozzle goes around walls instead of over them, so fewer threads and blobs show outside
+    use:
+      - {when: "Several towers or thin pins stand apart, and dry filament still leaves strings", value: 1}
+    avoid: Using it before drying the filament
+    allowed: [0, 1]
+    cost: "Sliced: up to 4 % time"
+    basis: judgement
+
+# Settings that look tempting. A print plan that names one is refused
+leave:
+  xy_hole_compensation: Changes every hole at once. Gaps belong in the design, from fits.yaml
+  xy_contour_compensation: Changes every outside at once. Gaps belong in the design, from fits.yaml
+  elefant_foot_compensation: The fits were measured with the preset's value. Use the 0.4 mm chamfer from guides/DESIGN.md
+  initial_layer_print_height: Moves every layer above it, so features that count layers are off
+  print_sequence: One object after the other can make the print head hit a finished one
+  outer_wall_speed: Use the recipe looks, which has a slower outer wall that belongs to Bambu's own preset

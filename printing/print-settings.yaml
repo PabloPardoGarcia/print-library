@@ -1,5 +1,6 @@
 # Print recipes for tools/slice.py and guides/PRINTING.md. A recipe is one of Bambu Studio's own presets plus the few settings we change. Everything else,
 # temperatures and speeds included, stays in Bambu's presets: don't copy those here, they change with updates (python3 tools/slice.py --show).
+# After changing a recipe, run python3 tools/slice.py --profiles: it writes the profiles for Bambu Studio in printing/bambu-studio/.
 # status: proven = printed by the user with good results, untested = chosen from the sources in guides/PRINTING.md, not tried.
 
 printer:
@@ -15,19 +16,19 @@ recipes:
     status: proven
     note: The fits in fits.yaml were measured with this layer height and wall count in PETG Basic (2026-12-29). Bambu's own preset has 2 walls
   strong:
-    use: Heat-set inserts, screws that pull, handling
+    use: Heat-set inserts, screws that pull only by being tightened, handling
     process: 0.20mm Standard @BBL P3C
     set: {wall_loops: 4}
     status: untested
     note: More plastic round every hole. Thick places stay hollow inside
   solid:
-    use: Parts with a Strength section that carry a real load, strength-bars, light pipes
+    use: Anything that holds weight or force for long, such as a shelf bracket, or where a break would matter. Also strength-bars and light pipes
     process: 0.20mm Standard @BBL P3C
     set: {wall_loops: 4, sparse_infill_density: 100%, sparse_infill_pattern: zig-zag}
     status: untested
     note: The simulations assume solid plastic. Bambu Studio refuses 100% with its default pattern (grid), so the pattern has to change too
   looks:
-    use: Visible outsides
+    use: Visible outsides of parts that don't slide into or press onto another. The fits were measured with the faster walls of standard
     process: 0.20mm High Quality @BBL P3C
     set: {wall_loops: 3}
     status: untested

@@ -1,0 +1,10 @@
+{
+    "from": "User",
+    "inherits": "0.20mm Standard @BBL P3C",
+    "name": "Library solid 0.20mm @BBL P3C",
+    "print_settings_id": "Library solid 0.20mm @BBL P3C",
+    "wall_loops": "4",
+    "sparse_infill_density": "100%",
+    "sparse_infill_pattern": "zig-zag",
+    "version": "02.09.00.93"
+}

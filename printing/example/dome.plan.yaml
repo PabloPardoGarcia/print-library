@@ -1,0 +1,13 @@
+# Example of a print plan, and the test print for curved_layers and seam_position. Slice it: python3 tools/slice.py printing/example/dome.plan.yaml
+model: dome.3mf
+filament: PETG Basic
+recipe: standard
+why: Nothing pulls on it
+settings:
+  curved_layers:
+    value: 0.08
+    why: The top is visible and curved
+    keep: [[0, 3]]            # the straight side, as if something fitted round it
+  seam_position:
+    value: back
+    why: The side is round and visible, so there is no corner to hide the seam in

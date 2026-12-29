@@ -54,7 +54,7 @@ Read AGENTS.md there first.
 ```
 
 [`AGENTS.md`](AGENTS.md) leads the agent to everything else. The library describes its owner's printer, screws and filaments, so change these to match yours:
-the three files in `printing/`, and `hardware/fasteners.yaml`.
+the `.yaml` files in `printing/`, and `hardware/fasteners.yaml`.
 
 ## What's inside
 
@@ -62,7 +62,7 @@ the three files in `printing/`, and `hardware/fasteners.yaml`.
 |---|---|
 | [`CATALOG.md`](CATALOG.md), `parts/` | The parts |
 | [`hardware/`](hardware/README.md) | Models of bought things to design around, such as a Raspberry Pi 5, sensors and screws |
-| [`printing/`](printing) | What depends on your printer: gaps and hole sizes, each with its status, filaments and their strengths, slicer settings |
+| [`printing/`](printing) | What depends on your printer: gaps and hole sizes, each with its status, filaments and their strengths, slicer recipes, [the settings that matter and when to use them](printing/settings.yaml), [profiles to import in Bambu Studio](printing/bambu-studio), and an [example print plan](printing/example/dome.plan.yaml) |
 | [`guides/`](guides) | Choosing [snap fits](guides/SNAP-FITS.md) and [gears](guides/GEARS.md), [printing](guides/PRINTING.md), [designing a part](guides/DESIGN.md), [hardware models](guides/HARDWARE.md) |
 | `tools/` | Scripts that build, check, simulate and slice the parts |
 
